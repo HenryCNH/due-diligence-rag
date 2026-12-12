@@ -1,9 +1,9 @@
 # End to End RAG
 
-Desktop Streamlit workspace for uploading/updating PDFs, retaining document versions,
+End to end RAG pipeline that support uploading PDF, updating PDF version, parsing and chunking PDF,
 retrieving relevant source passages, and generating local, source-cited answers.
-The Typer ingestion/index/retrieval CLI also provides an `ask` command.
-<img width="1818" height="766" alt="rag_user_interface" src="https://github.com/user-attachments/assets/3616b9c9-37e0-411a-87b6-65b7913ccb59" />
+<img width="1311" height="873" alt="image" src="https://github.com/user-attachments/assets/9a60d85f-60d4-45ce-b4df-97dbd7c44c74" />
+
 
 ## Install
 
