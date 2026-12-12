@@ -1,7 +1,6 @@
 # End to End RAG
 
-End to end RAG pipeline that support uploading PDF, updating PDF version, parsing and chunking PDF,
-retrieving relevant source passages, and generating local, source-cited answers.
+An end-to-end RAG pipeline featuring user account management, role and grade-based access control, PDF document uploads and versioning, document parsing and chunking, relevant passage retrieval, and locally generated answers with source citations.
 <img width="1311" height="873" alt="image" src="https://github.com/user-attachments/assets/9a60d85f-60d4-45ce-b4df-97dbd7c44c74" />
 
 
