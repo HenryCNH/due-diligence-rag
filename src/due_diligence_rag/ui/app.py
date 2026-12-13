@@ -3,6 +3,7 @@ import sqlite3
 import uuid
 from datetime import UTC, datetime
 
+import pandas as pd
 import streamlit as st
 
 from due_diligence_rag.application.workspace import WorkspaceService
@@ -28,6 +29,7 @@ from due_diligence_rag.ui.styles import (
     panel_header,
     query_label,
     source_card,
+    status_cell_style,
     status_legend,
 )
 
@@ -214,7 +216,7 @@ def render_library(
     if not visible:
         st.info("No documents found.")
         return
-    selection = st.dataframe(
+    table = pd.DataFrame(
         [
             {
                 "Document": document["title"],
@@ -230,7 +232,11 @@ def render_library(
                 ).strftime("%Y-%m-%d %H:%M"),
             }
             for document in visible
-        ],
+        ]
+    )
+    styled = table.style.map(status_cell_style, subset=["Latest status"])
+    selection = st.dataframe(
+        styled,
         width="stretch",
         hide_index=True,
         height=420,

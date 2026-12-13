@@ -7,7 +7,7 @@ import re
 
 import streamlit as st
 
-PRODUCT_NAME = "Due Diligence"
+PRODUCT_NAME = "Henry's RAG"
 PRODUCT_TAGLINE = "Local PDF RAG with versioned libraries and cited answers."
 
 _CHIP_TONES = {
@@ -314,9 +314,14 @@ div[data-testid="stDataFrame"] {
 
 def brand_mark(*, compact: bool = False) -> str:
     subtitle = "Workspace" if compact else "Document intelligence"
+    parts = PRODUCT_NAME.split(" ", 1)
+    if len(parts) == 2:
+        mark = f"{_escape(parts[0])} <span>{_escape(parts[1])}</span>"
+    else:
+        mark = _escape(PRODUCT_NAME)
     return (
         '<div class="dd-brand">'
-        f'<div class="dd-brand-mark">Due <span>Diligence</span></div>'
+        f'<div class="dd-brand-mark">{mark}</div>'
         f'<div class="dd-brand-sub">{_escape(subtitle)}</div>'
         "</div>"
     )
@@ -394,6 +399,18 @@ def format_status_label(state: str | None) -> str:
     }
     marker = markers.get(tone, "·")
     return f"{marker} {cleaned}"
+
+
+def status_cell_style(label: str) -> str:
+    """CSS for a formatted status label in a Streamlit/pandas Styler cell."""
+    if not label or label == "—":
+        tone = "neutral"
+    else:
+        # format_status_label prefixes a single-character marker + space.
+        state = label[2:] if len(label) >= 2 and label[1] == " " else label
+        tone = status_tone(state)
+    color, background = _CHIP_TONES.get(tone, _CHIP_TONES["neutral"])
+    return f"color: {color}; background-color: {background}"
 
 
 def status_legend() -> str:
